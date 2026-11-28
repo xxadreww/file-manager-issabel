@@ -56,7 +56,7 @@ Si clonaste este repositorio y deseas instalarlo manualmente en tu servidor Issa
 1. **Clona o sube el repositorio** en el servidor (por ejemplo en `/tmp/gestordearchivos`):
    ```bash
    cd /tmp
-   git clone https://github.com/xxadreww/<nombre-del-repo>.git gestordearchivos
+   git clone https://github.com/xxadreww/file-manager-issabel.git gestordearchivos
    cd gestordearchivos
    ```
 
