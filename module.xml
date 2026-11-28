@@ -1,0 +1,14 @@
+<module>
+    <rawname>gestordearchivos</rawname>
+    <name>File Manager</name>
+    <version>2.0</version>
+    <release>1</release>
+    <category>System</category>
+    <repo>extended</repo>
+    <publisher>Francisco Isea</publisher>
+    <license>GPL</license>
+    <description>Web File Manager and Audit Log for Issabel PBX</description>
+    <menuitems>
+        <gestordearchivos>Gestor de Archivos File Manager</gestordearchivos>
+    </menuitems>
+</module>

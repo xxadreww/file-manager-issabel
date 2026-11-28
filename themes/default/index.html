@@ -1,0 +1,536 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="{{CSS_URL}}">
+
+<div class="candado-container" id="gestorDataBridge"
+     data-module-url="{{MODULE_URL}}"
+     data-root-active="{{ROOT_ACTIVE}}"
+     data-dir-root="{{DIR_ROOT}}"
+     data-dir-asterisk="{{DIR_ASTERISK}}"
+     data-dir-html="{{DIR_HTML}}"
+     data-dir-modules="{{DIR_MODULES}}"
+     data-dir-adminmodules="{{DIR_ADMINMODULES}}"
+     data-dir-sounds="{{DIR_SOUNDS}}"
+     data-dir-logs="{{DIR_LOGS}}">
+
+    <div class="issabel-header-bar">
+        {{T_HEADER_TITLE}}
+    </div>
+    <div class="issabel-card-body">
+        <div class="alert instructions-box m-0">
+            <h6 class="font-weight-bold mb-2"><i class="fas fa-info-circle mr-1"></i> {{T_INSTRUCTIONS_TITLE}}</h6>
+            <ol class="pl-3 mb-0" style="line-height: 22px; font-size: 14px;">
+                <li>{{T_INSTRUCTION_1}}</li>
+                <li>{{T_INSTRUCTION_2}}</li>
+                <li>{{T_INSTRUCTION_3}}</li>
+                <li>{{T_INSTRUCTION_4}}</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="gst-tab-bar">
+        <button type="button" class="gst-tab-btn active" id="tabBtnExplorador">
+            <i class="fas fa-folder-open mr-1"></i> {{T_TAB_EXPLORER}}
+        </button>
+        <button type="button" class="gst-tab-btn" id="tabBtnBitacora">
+            <i class="fas fa-history mr-1"></i> {{T_TAB_AUDIT}}
+        </button>
+    </div>
+
+    <!-- PANEL 1: EXPLORER -->
+    <div id="panelExplorador">
+        <div class="issabel-header-bar">
+            {{T_EXPLORER_HEADER}}
+        </div>
+        <div class="issabel-card-body">
+
+            <div class="cnd-toolbar-box">
+                <!-- ROW 1: QUICK PATHS + FILTERS -->
+                <div class="gst-top-row">
+                    <div class="gst-quick-paths" role="group">
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_ROOT}}" title="{{T_QUICK_ROOT_TITLE}}">
+                            <i class="fas fa-hdd"></i> {{T_QUICK_ROOT}}
+                        </button>
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_ASTERISK}}">
+                            <i class="fas fa-asterisk"></i> /etc/asterisk
+                        </button>
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_HTML}}" title="{{T_QUICK_HTML_TITLE}}">
+                            <i class="fas fa-globe"></i> /var/www/html
+                        </button>
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_MODULES}}">
+                            <i class="fas fa-cubes"></i> modules
+                        </button>
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_ADMINMODULES}}">
+                            <i class="fas fa-puzzle-piece"></i> admin/modules
+                        </button>
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_SOUNDS}}">
+                            <i class="fas fa-volume-up"></i> sounds
+                        </button>
+                        <button type="button" class="gst-quick-btn btn-quick-path" data-path="{{DIR_LOGS}}">
+                            <i class="fas fa-file-medical-alt"></i> logs
+                        </button>
+                    </div>
+
+                    <div class="gst-toolbar-right">
+                        <label class="gst-filter-asterisk-pill" title="{{T_FILTER_ONLY_ASTERISK_TITLE}}">
+                            <input type="checkbox" id="chkSoloAsterisk">
+                            <span>{{T_FILTER_ONLY_ASTERISK}}</span>
+                        </label>
+                        <div class="cnd-search-wrapper">
+                            <i class="fas fa-search text-muted" style="font-size: 12px !important;"></i>
+                            <input type="text" id="gst_search_files" placeholder="{{T_SEARCH_FILES_PLACEHOLDER}}" class="cnd-clean-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2: ACTION BUTTONS -->
+                <div class="cnd-toolbar-form">
+                    <div class="cnd-toolbar-left">
+                        <button type="button" class="btn btn-issabel-purple btn-fixed-height" id="btnSubirNivel" style="display: none;">
+                            <i class="fas fa-arrow-up"></i> {{T_BTN_BACK}}
+                        </button>
+
+                        <button type="button" class="btn btn-issabel-pink text-white btn-fixed-height" id="btnNuevoArchivo">
+                            <i class="fas fa-file-code"></i> {{T_BTN_NEW_FILE}}
+                        </button>
+
+                        <button type="button" class="btn btn-issabel-darkgreen text-white btn-fixed-height" id="btnNuevaCarpeta">
+                            <i class="fas fa-folder-plus"></i> {{T_BTN_NEW_FOLDER}}
+                        </button>
+
+                        <button type="button" class="btn btn-issabel-teal text-white btn-fixed-height" id="btnSubirArchivo">
+                            <i class="fas fa-cloud-upload-alt"></i> {{T_BTN_UPLOAD}}
+                        </button>
+
+                        <button type="button" class="btn btn-issabel-purple btn-fixed-height" id="btnRecargarDialplan">
+                            <i class="fas fa-sync-alt"></i> {{T_BTN_RELOAD_DIALPLAN}}
+                        </button>
+                    </div>
+                    <div class="gst-toolbar-root-wrap">
+                        <button type="button" class="btn btn-issabel-root btn-fixed-height" id="btnToggleRoot">
+                            <i class="fas fa-user-shield"></i> <span id="lblBtnRoot">{{T_BTN_LOGIN_ROOT}}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ROW 3: WINSCP PATH BAR (BREADCRUMBS + DIRECT INPUT) -->
+                <div class="gst-winscp-bar">
+                    <div class="gst-breadcrumbs-wrap">
+                        <i class="fas fa-map-marker-alt text-secondary gst-icon-gap"></i>
+                        <div id="gstBreadcrumbs" class="gst-breadcrumbs">/</div>
+                        <span id="txtRutaActual" style="display: none !important;">/</span>
+                    </div>
+                    <div class="gst-path-go-wrap">
+                        <span id="lblEstadoEscrituraDir" class="gst-dir-status-badge"></span>
+                        <input type="text" id="txtIrRuta" class="gst-path-input" value="/" placeholder="{{T_PATH_INPUT_PLACEHOLDER}}">
+                        <button type="button" id="btnIrRuta" class="btn btn-sm btn-issabel-purple gst-btn-go" title="{{T_BTN_GO_TITLE}}">
+                            <i class="fas fa-arrow-right"></i> {{T_BTN_GO}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-separator"></div>
+
+            <!-- EXPLORER ZONE WITH DRAG & DROP -->
+            <div class="gst-explorer-drop-container" id="gstDropZoneExplorer">
+                <div class="gst-explorer-drop-overlay" id="gstExplorerDropOverlay">
+                    <div class="gst-drop-overlay-box">
+                        <i class="fas fa-cloud-upload-alt fa-3x mb-2"></i>
+                        <div class="font-weight-bold" style="font-size: 17px;">{{T_DROP_HERE_TITLE}}</div>
+                        <div class="small mt-1">{{T_DROP_HERE_TARGET}} <strong id="lblDropTargetRuta">/</strong></div>
+                    </div>
+                </div>
+
+                <div class="table-responsive rounded-field border">
+                    <table class="table table-hover table-striped m-0">
+                        <thead class="table-thead-dark">
+                            <tr>
+                                <th class="pl-4 py-3" style="width: 31%; font-size: 14px;">{{T_COL_NAME}}</th>
+                                <th class="py-3" style="width: 10%; font-size: 14px;">{{T_COL_SIZE}}</th>
+                                <th class="py-3" style="width: 13%; font-size: 14px;">{{T_COL_OWNER}}</th>
+                                <th class="py-3" style="width: 15%; font-size: 14px;">{{T_COL_MODIFIED}}</th>
+                                <th class="py-3" style="width: 9%; font-size: 14px;">{{T_COL_PERMISSIONS}}</th>
+                                <th class="pr-4 py-3 text-center" style="width: 22%; min-width: 245px; font-size: 14px;">{{T_COL_OPERATIONS}}</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gst_table_body">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-5">
+                                    <i class="fas fa-spinner fa-spin fa-2x mb-2 text-secondary"></i>
+                                    <p class="mb-0">{{T_LOADING_DIRECTORY}}</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL 2: AUDIT LOG -->
+    <div id="panelBitacora" style="display: none;">
+        <div class="issabel-header-bar">
+            {{T_AUDIT_HEADER}}
+        </div>
+        <div class="issabel-card-body">
+            <div class="cnd-toolbar-box gst-audit-toolbar">
+                <div class="gst-audit-toolbar-left">
+                    <button type="button" class="btn btn-outline-secondary btn-tab-size" id="btnActualizarBitacora">
+                        <i class="fas fa-redo-alt mr-1"></i> {{T_BTN_REFRESH_AUDIT}}
+                    </button>
+                    <label class="gst-per-page-wrap" for="gst_audit_per_page">
+                        <span>{{T_AUDIT_PER_PAGE_LABEL}}</span>
+                        <select id="gst_audit_per_page" class="gst-per-page-select">
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="80">80</option>
+                            <option value="100">100</option>
+                            <option value="150">150</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="cnd-search-wrapper gst-audit-search-wrap m-0">
+                    <i class="fas fa-search text-muted" style="font-size: 13px !important;"></i>
+                    <input type="text" id="gst_search_bitacora" placeholder="{{T_SEARCH_AUDIT_PLACEHOLDER}}" class="cnd-clean-input">
+                </div>
+            </div>
+
+            <div class="section-separator"></div>
+
+            <div class="table-responsive rounded-field border">
+                <table class="table table-hover table-striped m-0">
+                    <thead class="table-thead-dark">
+                        <tr>
+                            <th class="pl-4 py-3" style="width: 6%; font-size: 14px;">{{T_AUDIT_COL_ID}}</th>
+                            <th class="py-3" style="width: 16%; font-size: 14px;">{{T_AUDIT_COL_DATETIME}}</th>
+                            <th class="py-3" style="width: 10%; font-size: 14px;">{{T_AUDIT_COL_USER}}</th>
+                            <th class="py-3" style="width: 22%; font-size: 14px;">{{T_AUDIT_COL_CLIENT}}</th>
+                            <th class="py-3" style="width: 11%; font-size: 14px;">{{T_AUDIT_COL_ACTION}}</th>
+                            <th class="py-3" style="width: 23%; font-size: 14px;">{{T_AUDIT_COL_PATH}}</th>
+                            <th class="pr-4 py-3 text-center" style="width: 12%; font-size: 14px;">{{T_AUDIT_COL_DETAILS}}</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gst_bitacora_body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="gst-pagination-bar" id="gstAuditPaginationBar" style="display: none;">
+                <div class="gst-pagination-info" id="gstAuditPaginationInfo"></div>
+                <div class="gst-pagination-controls">
+                    <button type="button" class="gst-page-btn" id="btnAuditFirst" title="{{T_BTN_FIRST}}">
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <button type="button" class="gst-page-btn" id="btnAuditPrev">
+                        <i class="fas fa-angle-left"></i> {{T_BTN_PREV}}
+                    </button>
+                    <span class="gst-page-indicator" id="gstAuditPageIndicator"></span>
+                    <button type="button" class="gst-page-btn" id="btnAuditNext">
+                        {{T_BTN_NEXT}} <i class="fas fa-angle-right"></i>
+                    </button>
+                    <button type="button" class="gst-page-btn" id="btnAuditLast" title="{{T_BTN_LAST}}">
+                        <i class="fas fa-angle-double-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: CREATE NEW FILE -->
+<div class="modal fade cnd-modal-overlay" id="gestorNewFileModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" style="max-width: 560px !important;" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title"><i class="fas fa-file-code mr-2"></i> {{T_MODAL_NEW_FILE_TITLE}}</h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body cnd-modal-body-left">
+                <p class="small text-muted mb-2">{{T_MODAL_CREATE_IN}} <strong id="lblNewFileRutaBase"></strong></p>
+
+                <div class="form-group mb-2">
+                    <label class="font-weight-bold small text-dark">{{T_MODAL_ALLOWED_FORMAT}}</label>
+                    <div class="gst-ext-pills" id="gstExtPills">
+                        <button type="button" class="gst-ext-pill active" data-ext="conf">.conf</button>
+                        <button type="button" class="gst-ext-pill" data-ext="php">.php</button>
+                        <button type="button" class="gst-ext-pill" data-ext="html">.html</button>
+                        <button type="button" class="gst-ext-pill" data-ext="css">.css</button>
+                        <button type="button" class="gst-ext-pill" data-ext="js">.js</button>
+                        <button type="button" class="gst-ext-pill" data-ext="tpl">.tpl</button>
+                    </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <label class="font-weight-bold small text-dark">{{T_MODAL_FILE_NAME}}</label>
+                    <div class="input-group">
+                        <input type="text" id="txtNuevoArchivoNombre" class="form-control" placeholder="{{T_MODAL_FILE_NAME_PLACEHOLDER}}" style="font-size: 13.5px; height: 38px;">
+                        <div class="input-group-append">
+                            <select id="selNuevoArchivoExt" class="form-control" style="font-size: 13.5px; height: 38px; font-weight: bold; min-width: 85px;">
+                                <option value="conf">.conf</option>
+                                <option value="php">.php</option>
+                                <option value="html">.html</option>
+                                <option value="css">.css</option>
+                                <option value="js">.js</option>
+                                <option value="tpl">.tpl</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <label class="font-weight-bold small text-dark">{{T_MODAL_INITIAL_CONTENT}}</label>
+                    <textarea id="txtNuevoArchivoContenido" class="form-control" rows="5" spellcheck="false" placeholder="{{T_MODAL_INITIAL_CONTENT_PH}}" style="font-family: 'Consolas', monospace !important; font-size: 12.5px;"></textarea>
+                </div>
+
+                <div class="form-check mt-1">
+                    <input type="checkbox" class="form-check-input" id="chkAbrirEnEditor" checked>
+                    <label class="form-check-label small text-dark" for="chkAbrirEnEditor">{{T_MODAL_OPEN_AFTER_CREATE}}</label>
+                </div>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CANCEL}}</button>
+                <button type="button" id="btnConfirmarCrearArchivo" class="cnd-btn-action cnd-btn-purple">
+                    <i class="fas fa-plus mr-1"></i> {{T_BTN_CREATE_FILE}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: RENAME -->
+<div class="modal fade cnd-modal-overlay" id="gestorRenameModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title"><i class="fas fa-pen mr-2"></i> {{T_MODAL_RENAME_TITLE}}</h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body cnd-modal-body-left">
+                <p class="small text-muted mb-2">{{T_MODAL_CURRENT_ITEM}} <strong id="lblRenameRutaActual" style="word-break: break-all;"></strong></p>
+                <div class="form-group mb-0">
+                    <label class="font-weight-bold small text-dark">{{T_MODAL_NEW_NAME}}</label>
+                    <input type="text" id="txtNuevoNombreElemento" class="form-control" style="font-size: 13.5px; height: 38px;">
+                    <small class="text-muted d-block mt-1">{{T_MODAL_RENAME_HINT}}</small>
+                </div>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CANCEL}}</button>
+                <button type="button" id="btnConfirmarRenombrar" class="cnd-btn-action cnd-btn-purple">
+                    <i class="fas fa-check mr-1"></i> {{T_BTN_SAVE_NAME}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: NEW FOLDER -->
+<div class="modal fade cnd-modal-overlay" id="gestorFolderModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title"><i class="fas fa-folder-plus mr-2"></i> {{T_MODAL_NEW_FOLDER_TITLE}}</h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body cnd-modal-body-left">
+                <p class="small text-muted mb-2">{{T_MODAL_CREATE_INSIDE}} <strong id="lblFolderRutaBase"></strong></p>
+                <div class="form-group mb-0">
+                    <label class="font-weight-bold small text-dark">{{T_MODAL_FOLDER_NAME}}</label>
+                    <input type="text" id="txtNombreCarpeta" class="form-control" placeholder="{{T_MODAL_FOLDER_NAME_PH}}" style="font-size: 13.5px; height: 38px;">
+                    <small class="text-muted d-block mt-1">{{T_MODAL_FOLDER_HINT}}</small>
+                </div>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CANCEL}}</button>
+                <button type="button" id="btnConfirmarCrearCarpeta" class="cnd-btn-action cnd-btn-purple">{{T_BTN_CREATE_FOLDER}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: UPLOAD FILES & FOLDERS (WITH DRAG & DROP) -->
+<div class="modal fade cnd-modal-overlay" id="gestorUploadModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" style="max-width: 620px !important;" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title"><i class="fas fa-cloud-upload-alt mr-2"></i> {{T_MODAL_UPLOAD_TITLE}}</h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <form id="formSubirArchivo" enctype="multipart/form-data" class="m-0">
+                <div class="cnd-modal-body cnd-modal-body-left">
+                    <p class="small text-muted mb-2">{{T_MODAL_DEST_DIR}} <strong id="lblUploadRutaDestino"></strong></p>
+
+                    <div id="gstModalDropZone" class="gst-modal-dropzone mb-2">
+                        <i class="fas fa-cloud-upload-alt fa-2x mb-2" style="color: #5c2e7e;"></i>
+                        <div class="font-weight-bold text-dark" style="font-size: 14px;">{{T_MODAL_DROPZONE_TITLE}}</div>
+                        <div class="small text-muted mb-2">{{T_MODAL_DROPZONE_SUBTITLE}}</div>
+                        <div class="gst-upload-pickers">
+                            <button type="button" class="btn btn-sm btn-issabel-purple" id="btnElegirArchivos">
+                                <i class="fas fa-copy mr-1"></i> {{T_BTN_CHOOSE_FILES}}
+                            </button>
+                            <button type="button" class="btn btn-sm btn-issabel-teal" id="btnElegirCarpeta">
+                                <i class="fas fa-folder-open mr-1"></i> {{T_BTN_CHOOSE_FOLDER}}
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" id="btnLimpiarColaSubida" style="display: none;">
+                                <i class="fas fa-times mr-1"></i> {{T_BTN_CLEAR_QUEUE}}
+                            </button>
+                        </div>
+                        <input type="file" id="fileUploadInput" multiple style="display: none;">
+                        <input type="file" id="folderUploadInput" webkitdirectory directory multiple style="display: none;">
+                    </div>
+
+                    <div id="gstUploadQueueSummary" class="small font-weight-bold text-secondary mb-1" style="display: none;"></div>
+                    <div id="gstUploadQueueList" class="gst-upload-queue-list" style="display: none;"></div>
+
+                    <div id="gstUploadProgressWrap" class="mt-2" style="display: none;">
+                        <div class="small font-weight-bold text-dark mb-1" id="gstUploadProgressText">{{T_STATUS_PREPARING_UPLOAD}}</div>
+                        <div class="gst-progress-track">
+                            <div class="gst-progress-bar" id="gstUploadProgressBar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <small class="text-muted d-block mt-2">{{T_MODAL_UPLOAD_REPLACE_HINT}}</small>
+                </div>
+                <div class="cnd-modal-footer">
+                    <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CANCEL}}</button>
+                    <button type="submit" id="btnConfirmarSubirArchivo" class="cnd-btn-action cnd-btn-purple">
+                        <i class="fas fa-upload mr-1"></i> {{T_BTN_UPLOAD_SERVER}}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: EDITOR -->
+<div class="modal fade cnd-modal-overlay" id="gestorEditorModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog gst-modal-editor-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title">
+                    <i class="fas fa-code mr-2"></i> {{T_MODAL_EDITOR_TITLE}} <span id="lblEditorNombreArchivo" class="text-warning"></span>
+                </h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body cnd-modal-body-left p-0">
+                <div class="gst-editor-subbar">
+                    <span class="text-secondary small">
+                        <i class="fas fa-file-alt mr-1"></i> <strong id="lblEditorRutaCompleta"></strong>
+                    </span>
+                    <span id="lblEditorEstadoBorrable"></span>
+                </div>
+                <textarea id="txtEditorContenido" class="gst-code-textarea" spellcheck="false"></textarea>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CLOSE}}</button>
+                <button type="button" id="btnGuardarArchivo" class="cnd-btn-action cnd-btn-purple">
+                    <i class="fas fa-save mr-1"></i> {{T_BTN_SAVE_CHANGES}}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: DIFF -->
+<div class="modal fade cnd-modal-overlay" id="gestorDiffModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog gst-modal-editor-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title">
+                    <i class="fas fa-exchange-alt mr-2"></i> {{T_MODAL_DIFF_TITLE}}
+                </h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body cnd-modal-body-left p-3">
+                <div class="mb-2">
+                    <span class="badge badge-secondary mr-2" id="diffBadgeAccion">EDIT</span>
+                    <strong id="diffRutaArchivo" class="text-dark"></strong>
+                    <div class="small text-muted mt-1" id="diffInfoMeta"></div>
+                </div>
+                <div class="gst-diff-container" id="diffContenedorLineas"></div>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CLOSE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: CONFIRM DELETE -->
+<div class="modal fade cnd-modal-overlay" id="gestorConfirmModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-error">
+                <h5 class="cnd-modal-title"><i class="fas fa-trash-alt mr-2"></i> {{T_MODAL_CONFIRM_DELETE_TITLE}}</h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body text-center">
+                <div class="mb-3">
+                    <i class="fas fa-exclamation-triangle fa-4x text-danger"></i>
+                </div>
+                <p id="txtConfirmPregunta" class="cnd-modal-text"></p>
+                <small class="text-muted d-block mt-2">{{T_MODAL_CONFIRM_DELETE_WARNING}}</small>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CANCEL}}</button>
+                <button type="button" id="btnAceptarEliminar" class="cnd-btn-action cnd-btn-danger">{{T_BTN_DELETE}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: NOTIFICATION -->
+<div class="modal fade cnd-modal-overlay" id="gestorNotifyModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div id="modalHeaderNotify" class="cnd-modal-header cnd-header-success">
+                <h5 class="cnd-modal-title" id="modalNotifyTitle"></h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="cnd-modal-body text-center">
+                <div id="modalNotifyIcon" class="mb-3"></div>
+                <p id="modalNotifyText" class="cnd-modal-text"></p>
+            </div>
+            <div class="cnd-modal-footer">
+                <button type="button" class="cnd-btn-action cnd-btn-purple" data-cnd-dismiss="modal">{{T_BTN_ACCEPT}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: ROOT LOGIN -->
+<div class="modal fade cnd-modal-overlay" id="gestorRootModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog cnd-modal-dialog" role="document">
+        <div class="modal-content cnd-modal-content">
+            <div class="cnd-modal-header cnd-header-error">
+                <h5 class="cnd-modal-title"><i class="fas fa-user-shield mr-2"></i> {{T_MODAL_ROOT_TITLE}}</h5>
+                <button type="button" class="cnd-btn-close-x" data-cnd-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <form id="formLoginRoot" class="m-0" autocomplete="off">
+                <div class="cnd-modal-body cnd-modal-body-left">
+                    <div class="gst-root-warning-box mb-3">
+                        <i class="fas fa-shield-alt mr-1"></i> {{T_MODAL_ROOT_WARNING}}
+                    </div>
+                    <div class="form-group mb-0">
+                        <label class="font-weight-bold small text-dark" for="txtRootPassword">{{T_MODAL_ROOT_PASSWORD}}</label>
+                        <div class="gst-pass-group">
+                            <input type="password" id="txtRootPassword" class="form-control gst-pass-input" placeholder="{{T_MODAL_ROOT_PASSWORD_PH}}" autocomplete="new-password">
+                            <button type="button" class="btn btn-outline-secondary gst-pass-eye-btn" id="btnToggleRootPassEye" tabindex="-1">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="cnd-modal-footer">
+                    <button type="button" class="cnd-btn-action cnd-btn-secondary" data-cnd-dismiss="modal">{{T_BTN_CANCEL}}</button>
+                    <button type="submit" id="btnConfirmarLoginRoot" class="cnd-btn-action cnd-btn-danger">
+                        <i class="fas fa-unlock-alt mr-1"></i> {{T_BTN_CONFIRM_ROOT}}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script id="gst-i18n-data" type="application/json">{{I18N_JSON}}</script>
+<script src="{{JS_URL}}"></script>
