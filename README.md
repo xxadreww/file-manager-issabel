@@ -45,7 +45,7 @@ Si prefieres evitar la instalación manual por consola y subir directamente el p
 
 > **Descargar paquete instalador:** [https://portafolio-cc-jv.vercel.app/](https://portafolio-cc-jv.vercel.app/)
 
-Al instalarlo desde el panel, Issabel ejecuta `install.php` y `setup.sh` automáticamente, registra el módulo en **Sistema → File Manager** y aplica todos los permisos necesarios.
+Al instalarlo desde el panel, Issabel ejecuta `install.php` y `setup.sh` automáticamente, registra el módulo en **Sistema → File Manager** y aplica todos los permisos necesarios, únicamente deberás dirigirte a **Sistema** → **Usuarios** → **Permisos de Grupo** → **System** y marcar con **Check** el **File Manager** y Guardar.
 
 ---
 
